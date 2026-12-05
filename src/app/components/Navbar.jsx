@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "../lib/auth-client";
+import Image from "next/image";
 
 const Navbar = () => {
   const router = useRouter();
@@ -23,6 +24,8 @@ const Navbar = () => {
     { id: 2, name: "Sign Up", path: "/signup", authOnly: false },
     { id: 3, name: "Get Data", path: "/get-data", authOnly: true },
     { id: 4, name: "Add Data", path: "/add-data", authOnly: true },
+  
+    
   ];
 
   // Filter items based on login state
@@ -82,7 +85,9 @@ const Navbar = () => {
               aria-expanded={profileOpen}
             >
               {user.image && !imageError ? (
-                <img
+                <Image 
+                  width={44}
+                  height={44}
                   src={user.image}
                   alt={user.name || "User"}
                   onError={() => setImageError(true)}

@@ -24,7 +24,16 @@ const SignUpPage = () => {
     const name = form.name.value;
     const email = form.email.value;
     const password = form.password.value;
+
+    // Regular expression to validate password 6 digits, 1 uppercase, 1 lowercase   
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/;
     const image = form.image.value;
+
+    if (!passwordRegex.test(password)) {
+      setErrorMessage("Password must be at least 6 characters long and include an uppercase letter, a lowercase letter, and a digit.");
+      setLoading(false);
+      return;
+    }
 
     try {
       const { data, error } = await authClient.signUp.email({
@@ -71,11 +80,11 @@ const SignUpPage = () => {
 
           <div className="mt-12 rounded-2xl border border-white/20 bg-white/10 p-6">
             <p className="text-lg font-semibold text-white">
-              "Learning Today, Building "
+
             </p>
 
             <p className="mt-2 text-sm text-indigo-200">
-              Assignment 08 Session Project
+              Assignment 08
             </p>
           </div>
         </div>
@@ -115,7 +124,7 @@ const SignUpPage = () => {
               />
             </div>
 
-            {/* Email */}
+
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-300">
                 Email Address
@@ -141,11 +150,17 @@ const SignUpPage = () => {
                   type={showPassword ? "text" : "password"}
                   name="password"
                   placeholder="Enter your password"
-                  minLength={8}
-                  maxLength={128}
+                 
                   required
                   className="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 pr-20 text-white outline-none transition placeholder:text-slate-500 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
                 />
+               
+
+                <ul className="mt-1 space-y-1 text-xs text-slate-500">
+                  <li>✓ At least 8 characters</li>
+                  <li>✓ At least one uppercase letter (A–Z)</li>
+                  <li>✓ At least one lowercase letter (a–z)</li>
+                </ul>
 
                 <button
                   type="button"

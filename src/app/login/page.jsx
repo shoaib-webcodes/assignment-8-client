@@ -67,7 +67,7 @@ const LoginPage = () => {
 
           <div className="mt-12 rounded-2xl border border-white/20 bg-white/10 p-6">
             <p className="text-lg font-semibold text-white">
-              "Learning Today, Building Tomorrow."
+              Learning Today, Building Tomorrow.
             </p>
 
             <p className="mt-2 text-sm text-indigo-200">
@@ -155,7 +155,7 @@ const LoginPage = () => {
 
           {/* Signup Link */}
           <p className="mt-8 text-center text-sm text-slate-400">
-            Don't have an account?{" "}
+            Don&apo;t have an account?{" "}
             <Link
               href="/signup"
               className="font-semibold text-indigo-400 transition hover:text-indigo-300"
