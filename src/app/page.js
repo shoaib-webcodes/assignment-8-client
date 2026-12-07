@@ -1,5 +1,7 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
+import NewsletterForm from "./components/NewsletterForm";
 
 const upcomingEvents = [
   {
@@ -85,6 +87,47 @@ const steps = [
     title: "Track Every Contribution",
     description:
       "Watch funding grow in real time, send updates, and celebrate as milestones are reached.",
+  },
+];
+
+// Static gallery — snapshots from community service events (no backend).
+// Photos: Wikimedia Commons (freely licensed), verified reachable.
+const galleryItems = [
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Food_bank_volunteers_150312-N-NB544-013.jpg/1280px-Food_bank_volunteers_150312-N-NB544-013.jpg",
+    title: "Weekend Food Bank Drive",
+    tag: "Food Security",
+    color: "bg-amber-100 text-amber-700",
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Volunteer_Tree_Planting_120802-F-OS776-021.jpg/1280px-Volunteer_Tree_Planting_120802-F-OS776-021.jpg",
+    title: "Neighborhood Tree Planting",
+    tag: "Environment",
+    color: "bg-emerald-100 text-emerald-700",
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Oregon-beach-cleanup-ocean-blue-project-volunteers.jpg/1280px-Oregon-beach-cleanup-ocean-blue-project-volunteers.jpg",
+    title: "Coastal Cleanup Day",
+    tag: "Environment",
+    color: "bg-cyan-100 text-cyan-700",
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Blood_Donation_Camp_in_progress_at_Naval_Armament_Depot%2C_Visakhapatnam_%281%29.jpg/1280px-Blood_Donation_Camp_in_progress_at_Naval_Armament_Depot%2C_Visakhapatnam_%281%29.jpg",
+    title: "Free Blood Donation Camp",
+    tag: "Health & Wellness",
+    color: "bg-rose-100 text-rose-700",
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/An_Education_Volunteer_with_his_high_school_students_in_the_Philippines.jpg/1280px-An_Education_Volunteer_with_his_high_school_students_in_the_Philippines.jpg",
+    title: "After-School Youth Workshop",
+    tag: "Education",
+    color: "bg-indigo-100 text-indigo-700",
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/4-4_for_Friends-_Soldiers_from_MK_Air_Base_visit_elderly_care_home_in_Constanta%2C_Romania_%285240035%29.jpg/1280px-4-4_for_Friends-_Soldiers_from_MK_Air_Base_visit_elderly_care_home_in_Constanta%2C_Romania_%285240035%29.jpg",
+    title: "Elder Care Home Visits",
+    tag: "Community Care",
+    color: "bg-purple-100 text-purple-700",
   },
 ];
 
@@ -253,6 +296,57 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* Community Service Gallery — static photo showcase */}
+      <section className="bg-white py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-12 text-center">
+            <span className="text-sm font-semibold uppercase tracking-wider text-indigo-600">
+              From the Field
+            </span>
+
+            <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">
+              Community Service in Action
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-2xl text-slate-500">
+              Moments from our volunteers on the ground — snapshots of the food
+              drives, cleanups, workshops, and visits that keep neighborhoods
+              connected.
+            </p>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {galleryItems.map((item) => (
+              <figure
+                key={item.src}
+                className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-100"
+              >
+                <Image
+                  src={item.src}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                />
+
+                {/* Caption — always visible, lifts on hover */}
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent p-5 pt-14">
+                  <span
+                    className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${item.color}`}
+                  >
+                    {item.tag}
+                  </span>
+
+                  <p className="mt-2 text-sm font-semibold text-white md:text-base">
+                    {item.title}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* How It Works */}
       <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="mb-12 text-center">
@@ -311,6 +405,63 @@ const HomePage = () => {
           >
             Start a Campaign →
           </Link>
+        </div>
+      </section>
+
+      {/* Newsletter Section */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-800">
+        {/* Decorative shapes */}
+        <div className="pointer-events-none absolute -left-20 -top-24 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-28 right-0 h-72 w-72 rounded-full bg-violet-400/20 blur-2xl" />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:py-20">
+          {/* Copy */}
+          <div>
+            <span className="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-indigo-50">
+              Newsletter
+            </span>
+
+            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-white md:text-4xl">
+              Community Stories, Straight to Your Inbox
+            </h2>
+
+            <p className="mt-4 max-w-xl leading-relaxed text-indigo-100">
+              Join thousands of neighbors who get our monthly digest — funding
+              milestones, new community service events near you, and volunteer
+              stories from the field.
+            </p>
+
+            <ul className="mt-6 space-y-3">
+              {[
+                "Impact reports on every campaign you back",
+                "Early access to new community service events",
+                "Volunteer spotlights from the neighborhood",
+              ].map((perk) => (
+                <li
+                  key={perk}
+                  className="flex items-start gap-3 text-sm text-indigo-50"
+                >
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/20 text-xs font-bold text-white">
+                    ✓
+                  </span>
+                  {perk}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Subscribe card */}
+          <div className="rounded-3xl border border-white/20 bg-white/10 p-8 backdrop-blur-md md:p-10">
+            <h3 className="text-xl font-bold text-white">
+              Subscribe to our newsletter
+            </h3>
+
+            <p className="mt-2 text-sm text-indigo-100">
+              Fresh updates from the CrowdFund community, once a month.
+            </p>
+
+            <NewsletterForm />
+          </div>
         </div>
       </section>
     </main>
