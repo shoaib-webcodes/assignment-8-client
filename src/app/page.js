@@ -165,6 +165,101 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* Community Service Banner — Social Development theme */}
+      <section className="relative overflow-hidden bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700">
+        {/* Decorative shapes */}
+        <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-32 right-1/4 h-80 w-80 rounded-full bg-emerald-300/20 blur-2xl" />
+
+        <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-10 px-6 py-16 md:flex-row md:justify-between md:py-20">
+          {/* Copy */}
+          <div className="max-w-2xl text-center md:text-left">
+            <span className="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-emerald-50 backdrop-blur">
+              Social Development &amp; Community Service
+            </span>
+
+            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-white md:text-5xl">
+              Serve Your Community.
+              <br className="hidden md:block" />{" "}
+              <span className="text-emerald-200">Strengthen Society.</span>
+            </h2>
+
+            <p className="mt-5 text-lg leading-relaxed text-emerald-50/90">
+              From clean-water drives and food-bank fundraisers to free youth
+              workshops and neighborhood clean-ups — every campaign you back on
+              CrowdFund builds a fairer, more caring community.
+            </p>
+
+            {/* Service focus areas */}
+            <div className="mt-6 flex flex-wrap justify-center gap-2 md:justify-start">
+              {[
+                "Food Security",
+                "Education",
+                "Environment",
+                "Health & Wellness",
+                "Women & Youth Empowerment",
+              ].map((area) => (
+                <span
+                  key={area}
+                  className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-emerald-50"
+                >
+                  {area}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
+              <Link
+                href="/create-event"
+                className="rounded-lg bg-white px-7 py-3 font-semibold text-emerald-700 shadow-lg transition hover:bg-emerald-50"
+              >
+                Start a Service Campaign →
+              </Link>
+
+              <Link
+                href="/#upcoming-events"
+                className="rounded-lg border border-white/40 px-7 py-3 font-semibold text-white transition hover:bg-white/10"
+              >
+                Join a Volunteer Event
+              </Link>
+            </div>
+          </div>
+
+          {/* Impact stats — glass card */}
+          <div className="w-full max-w-sm rounded-3xl border border-white/20 bg-white/10 p-8 backdrop-blur-md md:w-auto">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-emerald-100">
+              Our Community Impact
+            </h3>
+
+            <div className="mt-6 space-y-5">
+              {[
+                { value: "1,200+", label: "Volunteers mobilized" },
+                { value: "320", label: "Service projects funded" },
+                { value: "45", label: "Communities served" },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="flex items-baseline justify-between gap-8 border-b border-white/15 pb-4 last:border-0 last:pb-0"
+                >
+                  <span className="text-3xl font-extrabold text-white">
+                    {stat.value}
+                  </span>
+                  <span className="text-right text-sm text-emerald-100">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-6 text-xs leading-relaxed text-emerald-100/80">
+              Every pledge is tracked, every project reported back to its
+              neighborhood — transparency that keeps communities coming
+              together.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Upcoming Events */}
       <section id="upcoming-events" className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-6">
