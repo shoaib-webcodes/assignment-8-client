@@ -66,7 +66,7 @@ const SignUpPage = () => {
         {/* Left Side */}
         <div className="hidden flex-col justify-center bg-gradient-to-br from-indigo-600 to-purple-700 p-12 md:flex">
           <span className="mb-6 text-sm font-semibold uppercase tracking-widest text-indigo-200">
-            Assignment 08
+            CrowdFund
           </span>
 
           <h1 className="text-4xl font-extrabold leading-tight text-white">
@@ -74,8 +74,8 @@ const SignUpPage = () => {
           </h1>
 
           <p className="mt-6 leading-8 text-indigo-100">
-            Create your account and explore our session project. Keep learning,
-            keep building, and keep improving.
+            Create your account to launch campaigns, join upcoming events, and
+            back the ideas you believe in.
           </p>
 
           <div className="mt-12 rounded-2xl border border-white/20 bg-white/10 p-6">
@@ -84,7 +84,7 @@ const SignUpPage = () => {
             </p>
 
             <p className="mt-2 text-sm text-indigo-200">
-              Assignment 08
+              Crowdfunding &amp; Events Platform
             </p>
           </div>
         </div>
