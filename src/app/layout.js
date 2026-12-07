@@ -2,6 +2,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import AuthToast from "./components/AuthToast";
+import { Toaster } from "react-hot-toast";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,6 +32,10 @@ export default function RootLayout({ children }) {
         <Navbar />
         {children}
         <Footer />
+        {/* Global toast host — survives page navigation (e.g. after login) */}
+        <Toaster position="top-right" />
+        {/* Fires one-time auth toasts after full-page redirects (Google sign-in) */}
+        <AuthToast />
       </body>
     </html>
   );

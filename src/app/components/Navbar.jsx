@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "../lib/auth-client";
 import Image from "next/image";
+import toast from "react-hot-toast";
 
 // Private pages — only shown to logged-in users
 const privateLinks = [
@@ -34,6 +35,7 @@ const Navbar = () => {
           onSuccess: () => {
             setProfileOpen(false);
             setIsOpen(false);
+            toast.success("Logged out successfully!");
             router.replace("/login");
             router.refresh();
           },
@@ -82,7 +84,11 @@ const Navbar = () => {
           )}
 
           {!isPending && user && (
-            <div className="relative">
+            <div
+              className="relative"
+              onMouseEnter={() => setProfileOpen(true)}
+              onMouseLeave={() => setProfileOpen(false)}
+            >
               <button
                 onClick={() => setProfileOpen(!profileOpen)}
                 className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border-2 border-indigo-500 bg-indigo-600 font-bold text-white transition hover:scale-105"

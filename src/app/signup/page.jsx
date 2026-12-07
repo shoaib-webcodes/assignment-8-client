@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "../lib/auth-client";
+import toast from "react-hot-toast";
 
 const SignUpPage = () => {
   const router = useRouter();
@@ -49,6 +50,8 @@ const SignUpPage = () => {
       }
 
       console.log("Signup Successful:", data);
+
+      toast.success("Account created successfully! Welcome to CrowdFund.");
 
       router.push("/");
       router.refresh();

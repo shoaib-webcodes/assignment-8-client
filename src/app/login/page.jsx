@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "../lib/auth-client";
+import toast from "react-hot-toast";
 
 const LoginPage = () => {
   
@@ -23,7 +24,9 @@ const LoginPage = () => {
     try {
       const { error } = await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/",
+        // Carries a one-time flag so the layout can toast after the redirect
+        // back from Google (the login page is unmounted by then).
+        callbackURL: "/?auth=google-success",
       });
 
       if (error) {
@@ -61,6 +64,8 @@ const LoginPage = () => {
       }
 
       console.log("Login Successful:", data);
+
+      toast.success("Logged in successfully! Welcome back.");
 
       // Redirect to Home Page
       router.replace("/");

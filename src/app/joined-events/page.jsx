@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import toast, { Toaster } from "react-hot-toast";
+import toast from "react-hot-toast";
 
 const initialJoinedEvents = [
   {
@@ -46,8 +46,6 @@ const JoinedEventsPage = () => {
 
   return (
     <main className="min-h-screen bg-slate-50">
-      <Toaster position="top-right" />
-
       <div className="mx-auto max-w-5xl px-6 py-16">
         <Link
           href="/"
